@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>would you?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 50%, #fff0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Floating hearts animation */
+        .heart-float {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float 8s infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.4);
+            border: 3px solid #ffb6c1;
+            position: relative;
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Decorative corners */
+        .container::before,
+        .container::after {
+            content: '🎀';
+            position: absolute;
+            font-size: 40px;
+        }
+        
+        .container::before {
+            top: 20px;
+            left: 20px;
+        }
+        
+        .container::after {
+            top: 20px;
+            right: 20px;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d63384;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .plushie-container {
+            margin: 30px 0;
+            font-size: 80px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .message-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 100%);
+            border-radius: 15px;
+            border: 2px dashed #ffb6c1;
+        }
+        
+        .short-message {
+            font-size: 1.3em;
+            color: #8b0045;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+        
+        .long-message {
+            font-size: 1.1em;
+            color: #6b0035;
+            line-height: 1.8;
+            font-style: italic;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ffb6c1;
+        }
+        
+        .memories {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .memory-icon {
+            font-size: 50px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.3em;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .yes-btn {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+        }
+        
+        .no-btn {
+            background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 100%);
+            color: #666;
+            position: relative;
+        }
+        
+        .no-btn:hover {
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .response {
+            margin-top: 30px;
+            font-size: 1.5em;
+            color: #d63384;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .response.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .celebration.active {
+            animation: celebrate 2s ease-out;
+        }
+        
+        @keyframes celebrate {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .plushie-container {
+                font-size: 60px;
+            }
+            
+            .short-message {
+                font-size: 1.1em;
+            }
+            
+            .long-message {
+                font-size: 1em;
+            }
+            
+            button {
+                font-size: 1.1em;
+                padding: 12px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will You Be My Valentine?</h1>
+        
+        <div class="plushie-container">
+            🧸💕
+        </div>
+        
+        <div class="message-container">
+            <div class="short-message">
+                Two years with you, and I still fall harder every day. Be my Valentine? 💗
+            </div>
+            
+            <div class="long-message">
+                Remember the day we were caught in the rain, laughing, breathless, running for shelter as the world blurred around us? Or those hushed moments beneath the moon, your hand resting in mine, when time itself seemed to pause? Every second with you feels like quiet magic. You, with your love for all things cute and coquette, your plush filled world that makes even the smallest spaces feel like home, and that smile which softens my darkest days, are everything I never knew my heart was searching for.
+                <br><br>
+                I know our journey has not been gentle in every way. There have been moments of strain, constant agitation, and storms of disagreement. Yet each time, we found our way back to one another, stronger, wiser, and more deeply bound. These two years have been the most beautiful adventure of my life, and I want it to stretch endlessly into all the days to come, every Valentine's Day, every rain soaked afternoon, every moonlit night.
+                <br><br>
+                So, my sweet love, will you be my Valentine, today, tomorrow, and always? 🌙✨
+            </div>
+        </div>
+        
+        <div class="memories">
+            <div class="memory-icon" title="Our rainy day">🌧️</div>
+            <div class="memory-icon" title="Moonlit moments">🌙</div>
+            <div class="memory-icon" title="Two beautiful years">🎀</div>
+        </div>
+        
+        <div class="buttons">
+            <button class="yes-btn" onclick="sayYes()">Yes! 💕</button>
+            <button class="no-btn" onclick="sayNo()">No... 😢</button>
+        </div>
+        
+        <div class="response" id="response"></div>
+    </div>
+    
+    <div class="celebration" id="celebration"></div>
+    
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.textContent = ['💕', '💗', '💖', '💝'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+        
+        setInterval(createHeart, 800);
+        
+        function sayYes() {
+            const response = document.getElementById('response');
+            const celebration = document.getElementById('celebration');
+            
+            response.innerHTML = "You've made me the happiest! 💕✨<br><small>I love you so much! 🥰</small>";
+            response.classList.add('show');
+            
+            celebration.textContent = '🎉💕🎊';
+            celebration.classList.add('active');
+            
+            // Create confetti effect
+            for(let i = 0; i < 50; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+            
+            setTimeout(() => {
+                celebration.classList.remove('active');
+            }, 2000);
+        }
+        
+        let noClickCount = 0;
+        const noMessages = [
+            "Are you sure? 🥺",
+            "Please? I'll get you more plushies! 🧸",
+            "Think about our moonlit nights... 🌙",
+            "Remember dancing in the rain? 🌧️💕",
+            "I'll make every day feel like that! ✨",
+            "Pretty please with a cherry on top? 🍒",
+            "My heart will break! 💔",
+            "One more chance? 🥺👉👈"
+        ];
+        
+        function sayNo() {
+            const response = document.getElementById('response');
+            const noBtn = document.querySelector('.no-btn');
+            
+            if (noClickCount < noMessages.length) {
+                response.textContent = noMessages[noClickCount];
+                response.classList.add('show');
+                noClickCount++;
+                
+                // Make the no button smaller and yes button bigger
+                const currentNoSize = parseFloat(getComputedStyle(noBtn).fontSize);
+                const yesBtn = document.querySelector('.yes-btn');
+                const currentYesSize = parseFloat(getComputedStyle(yesBtn).fontSize);
+                
+                noBtn.style.fontSize = (currentNoSize * 0.9) + 'px';
+                noBtn.style.padding = '12px 30px';
+                yesBtn.style.fontSize = (currentYesSize * 1.1) + 'px';
+                yesBtn.style.padding = '18px 50px';
+            } else {
+                response.innerHTML = "Okay, I give up on the no button 😅<br><small>(But I know you'll say yes! 💕)</small>";
+                noBtn.disabled = true;
+                noBtn.style.opacity = '0.3';
+            }
+        }
+    </script>
+</body>
+</html>
